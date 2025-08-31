@@ -1,6 +1,6 @@
-from flask import Blueprint
-
-cliente_route = Blueprint('cleinte', __name__)
+from flask import Blueprint, render_template
+from database.cliente import CLIENTES
+cliente_route = Blueprint('cliente', __name__)
 
 """
 Rota CLientes
@@ -14,12 +14,43 @@ Rota CLientes
 """
 
 
+# listar os clientes
 @cliente_route.route('/')
 def lista_clientes():
-    pass
+    return render_template('lista_clientes.html', clientes=CLIENTES)
 
 
 # obter cliente específico
 @cliente_route.route('/', methods=['POST'])
 def inserir_cliente(cliente_id):
+    pass
+
+
+# formulário para cadastrar um cliente
+@cliente_route.route('/new')
+def form_cliente():
+    return render_template('form_cliente.html')
+
+
+# obter os dados de um cliente
+@cliente_route.route('/<int:cliente_id>')
+def detalhe_cliente(cliente_id):
+    return render_template('detalhe_cliente.html')
+
+
+# renderizar um formulário para editar um cliente
+@cliente_route.route('/<int:cliente_id>/edit')
+def form_edit_cliente(cliente_id):
+    return render_template('form_edit_cliente.html')
+
+
+# atualizar os dados do cliente
+@cliente_route.route('/<int:cliente_id>/update', methods=['PUT'])
+def update_cliente(cliente_id):
+    pass
+
+
+# deleta o registro do usuário
+@cliente_route.route('/<int:cliente_id>/delete', methods=['DELETE'])
+def deletar_cliente(cliente_id):
     pass
